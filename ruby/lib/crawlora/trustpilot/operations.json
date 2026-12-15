@@ -1,0 +1,528 @@
+{
+  "platform": "trustpilot",
+  "operationCount": 10,
+  "operationIds": [
+    "trustpilot-business",
+    "trustpilot-business-latest-reviews",
+    "trustpilot-business-related",
+    "trustpilot-business-reviews",
+    "trustpilot-business-search",
+    "trustpilot-business-summary",
+    "trustpilot-categories",
+    "trustpilot-category",
+    "trustpilot-category-search",
+    "trustpilot-review"
+  ],
+  "methods": {
+    "business_search": "trustpilot-business-search",
+    "business": "trustpilot-business",
+    "business_latest_reviews": "trustpilot-business-latest-reviews",
+    "business_related": "trustpilot-business-related",
+    "business_reviews": "trustpilot-business-reviews",
+    "business_summary": "trustpilot-business-summary",
+    "categories": "trustpilot-categories",
+    "category_search": "trustpilot-category-search",
+    "category": "trustpilot-category",
+    "review": "trustpilot-review"
+  },
+  "operations": {
+    "trustpilot-business-search": {
+      "id": "trustpilot-business-search",
+      "method": "GET",
+      "path": "/trustpilot/business-units/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "openai"
+        },
+        {
+          "description": "Two-letter country code; defaults to US",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "1-based page number; defaults to 1",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page; defaults to 20, maximum 100",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer",
+          "x-example": 5
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-business": {
+      "id": "trustpilot-business",
+      "method": "GET",
+      "path": "/trustpilot/business/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trustpilot business slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "openai.com"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-business-latest-reviews": {
+      "id": "trustpilot-business-latest-reviews",
+      "method": "GET",
+      "path": "/trustpilot/business/{slug}/latest-reviews",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "stars",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trustpilot business slug (the business domain)",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "wise.com"
+        },
+        {
+          "description": "Comma-separated star ratings from 1 to 5",
+          "in": "query",
+          "name": "stars",
+          "type": "string",
+          "x-example": "1,2"
+        },
+        {
+          "description": "Comma-separated two-letter lowercase ISO 639-1 review languages",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en,de"
+        },
+        {
+          "default": 20,
+          "description": "Number of newest reviews, 1 to 100",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-business-related": {
+      "id": "trustpilot-business-related",
+      "method": "GET",
+      "path": "/trustpilot/business/{slug}/related",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trustpilot business slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "openai.com"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-business-reviews": {
+      "id": "trustpilot-business-reviews",
+      "method": "GET",
+      "path": "/trustpilot/business/{slug}/reviews",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "stars",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "verified",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "replied",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trustpilot business slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "openai.com"
+        },
+        {
+          "description": "1-based page number; defaults to 1, maximum 10",
+          "in": "query",
+          "maximum": 10,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Filter by star rating from 1 to 5",
+          "in": "query",
+          "maximum": 5,
+          "minimum": 1,
+          "name": "stars",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Filter to verified reviews",
+          "in": "query",
+          "name": "verified",
+          "type": "boolean"
+        },
+        {
+          "description": "Filter to reviews with business replies",
+          "in": "query",
+          "name": "replied",
+          "type": "boolean"
+        },
+        {
+          "description": "Review language code used by Trustpilot",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Text search within reviews",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "refund"
+        },
+        {
+          "description": "Date range start in YYYY-MM-DD; currently rejected by upstream",
+          "in": "query",
+          "name": "date_from",
+          "type": "string",
+          "x-example": "2026-03-01"
+        },
+        {
+          "description": "Date range end in YYYY-MM-DD; currently rejected by upstream",
+          "in": "query",
+          "name": "date_to",
+          "type": "string",
+          "x-example": "2026-03-30"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-business-summary": {
+      "id": "trustpilot-business-summary",
+      "method": "GET",
+      "path": "/trustpilot/business/{slug}/summary",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trustpilot business slug (the business domain)",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "wise.com"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-categories": {
+      "id": "trustpilot-categories",
+      "method": "GET",
+      "path": "/trustpilot/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-category-search": {
+      "id": "trustpilot-category-search",
+      "method": "GET",
+      "path": "/trustpilot/categories/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "openai"
+        },
+        {
+          "description": "Two-letter country code; defaults to US",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Locale in ll-CC format; defaults to en-US",
+          "in": "query",
+          "name": "locale",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Maximum number of categories; defaults to 20",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "size",
+          "type": "integer",
+          "x-example": 3
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-category": {
+      "id": "trustpilot-category",
+      "method": "GET",
+      "path": "/trustpilot/category/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trustpilot category slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "software_company"
+        },
+        {
+          "description": "1-based page number; defaults to 1",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "trustpilot-review": {
+      "id": "trustpilot-review",
+      "method": "GET",
+      "path": "/trustpilot/reviews/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trustpilot review id, 24 hexadecimal characters",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "6b17626857362075e74a7be2"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
