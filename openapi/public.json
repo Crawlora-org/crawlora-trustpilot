@@ -1,0 +1,2760 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessAbout": {
+      "properties": {
+        "business_country_code": {
+          "description": "Country code of the business, such as `DK`.",
+          "example": "DK",
+          "type": "string"
+        },
+        "contact": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessContact"
+            }
+          ],
+          "description": "Contact details the business lists on its profile."
+        },
+        "description_html": {
+          "description": "Business description from the profile, as HTML.",
+          "type": "string"
+        },
+        "description_text": {
+          "description": "Business description from the profile, as plain text.",
+          "type": "string"
+        },
+        "facebook_url": {
+          "description": "URL of the business's Facebook page.",
+          "example": "https://www.facebook.com/Trustpilot",
+          "type": "string"
+        },
+        "has_company_elements": {
+          "description": "Whether the profile shows company information added by the business.",
+          "example": true,
+          "type": "boolean"
+        },
+        "information_source": {
+          "description": "Who supplied the company information, as Trustpilot reports it, such as `customer` or `none`.",
+          "example": "customer",
+          "type": "string"
+        },
+        "promotion_points": {
+          "description": "Selling points listed in the business's promotion box.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "promotion_title": {
+          "description": "Title of the promotion box on the business profile.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessActivity": {
+      "properties": {
+        "claimed_date": {
+          "description": "Time the business claimed its profile, in ISO 8601 UTC.",
+          "type": "string"
+        },
+        "has_business_unit_merge_history": {
+          "description": "Whether this profile has been merged with other Trustpilot business profiles.",
+          "example": false,
+          "type": "boolean"
+        },
+        "has_subscription": {
+          "description": "Whether the business has a Trustpilot subscription.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_asking_for_reviews": {
+          "description": "Whether the business invites customers to review it on Trustpilot.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_claimed": {
+          "description": "Whether the business has claimed its Trustpilot profile.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_using_ai_responses": {
+          "description": "Whether the business uses AI-generated responses to reviews.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_using_paid_features": {
+          "description": "Whether the business uses paid Trustpilot features.",
+          "example": false,
+          "type": "boolean"
+        },
+        "previously_claimed": {
+          "description": "Whether the profile has been claimed before.",
+          "example": false,
+          "type": "boolean"
+        },
+        "verification": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessVerification"
+            }
+          ],
+          "description": "Verification checks the business has passed."
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessBreadcrumb": {
+      "properties": {
+        "id": {
+          "description": "Trustpilot category id at this level of the path.",
+          "example": "electronics_technology",
+          "type": "string"
+        },
+        "level": {
+          "description": "Level of the category in the path: `top`, `mid` or `bottom`.",
+          "example": "top",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name of the category at this level.",
+          "example": "Electronics & Technology",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessCategory": {
+      "properties": {
+        "cardinality": {
+          "description": "Cardinality value Trustpilot assigns to this category for the business.",
+          "example": 2,
+          "type": "integer"
+        },
+        "id": {
+          "description": "Trustpilot category id, such as `software_company`.",
+          "example": "software_company",
+          "type": "string"
+        },
+        "is_primary": {
+          "description": "Whether this is the business's primary category.",
+          "example": true,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Display name of the category.",
+          "example": "Software Company",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Rank value Trustpilot assigns to this category for the business.",
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessCompanyReply": {
+      "properties": {
+        "message": {
+          "description": "Text of the business's reply.",
+          "type": "string"
+        },
+        "published_at_text": {
+          "description": "Time the reply was published, in ISO 8601 UTC.",
+          "type": "string"
+        },
+        "updated_at_text": {
+          "description": "Time the reply was last updated, in ISO 8601 UTC.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessContact": {
+      "properties": {
+        "address": {
+          "description": "Street address of the business.",
+          "type": "string"
+        },
+        "city": {
+          "description": "City of the business.",
+          "type": "string"
+        },
+        "country": {
+          "description": "Country of the business.",
+          "type": "string"
+        },
+        "email": {
+          "description": "Contact email address of the business.",
+          "type": "string"
+        },
+        "phone": {
+          "description": "Contact phone number of the business.",
+          "type": "string"
+        },
+        "zip_code": {
+          "description": "Postal code of the business.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessPageLanguage": {
+      "properties": {
+        "iso_language": {
+          "description": "Language and region code of this version, such as `en-US`.",
+          "example": "en-US",
+          "type": "string"
+        },
+        "language_code": {
+          "description": "Language code of this version, such as `en`.",
+          "example": "en",
+          "type": "string"
+        },
+        "locale": {
+          "description": "Locale of this version, such as `en-US`.",
+          "example": "en-US",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Base URL of the Trustpilot site for this language version.",
+          "example": "https://www.trustpilot.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessPageMeta": {
+      "properties": {
+        "canonical_url": {
+          "description": "Canonical URL of the business profile page.",
+          "example": "https://www.trustpilot.com/review/openai.com",
+          "type": "string"
+        },
+        "domain": {
+          "description": "Trustpilot domain the profile page is served from.",
+          "example": "https://www.trustpilot.com",
+          "type": "string"
+        },
+        "languages": {
+          "description": "Language versions of the profile page.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.BusinessPageLanguage"
+          },
+          "type": "array"
+        },
+        "locale": {
+          "description": "Locale of the profile page, such as `en-US`.",
+          "example": "en-US",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessRatingHistogram": {
+      "properties": {
+        "five": {
+          "description": "Number of 5-star reviews.",
+          "example": 80,
+          "type": "integer"
+        },
+        "four": {
+          "description": "Number of 4-star reviews.",
+          "example": 20,
+          "type": "integer"
+        },
+        "one": {
+          "description": "Number of 1-star reviews.",
+          "example": 817,
+          "type": "integer"
+        },
+        "three": {
+          "description": "Number of 3-star reviews.",
+          "example": 22,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total number of reviews counted across all star levels.",
+          "example": 984,
+          "type": "integer"
+        },
+        "two": {
+          "description": "Number of 2-star reviews.",
+          "example": 45,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessRelatedResponse": {
+      "properties": {
+        "business": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.businessHeader"
+            }
+          ],
+          "description": "Summary of the business whose related businesses are listed."
+        },
+        "items": {
+          "description": "Businesses Trustpilot shows as related to this business.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.RelatedBusiness"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReplyMetrics": {
+      "properties": {
+        "average_days_to_reply": {
+          "description": "Average number of days the business takes to reply to reviews.",
+          "example": 10.59,
+          "type": "number"
+        },
+        "last_reply_to_negative_review": {
+          "description": "Time of the business's most recent reply to a negative review, as Trustpilot reports it.",
+          "type": "string"
+        },
+        "negative_reviews_with_replies": {
+          "description": "Number of negative reviews the business has replied to.",
+          "example": 7964,
+          "type": "integer"
+        },
+        "reply_percentage": {
+          "description": "Percentage of negative reviews the business has replied to.",
+          "example": 47.88,
+          "type": "number"
+        },
+        "total_negative_reviews": {
+          "description": "Total number of negative reviews the business has received.",
+          "example": 16630,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessResponse": {
+      "properties": {
+        "about": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessAbout"
+            }
+          ],
+          "description": "Company information the business shows on its Trustpilot profile."
+        },
+        "breadcrumbs": {
+          "description": "Category path of the business, from top level down to the most specific level.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.BusinessBreadcrumb"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "description": "Categories the business is listed under on Trustpilot.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.BusinessCategory"
+          },
+          "type": "array"
+        },
+        "claimed": {
+          "description": "Whether the business has claimed its Trustpilot profile.",
+          "example": false,
+          "type": "boolean"
+        },
+        "company_activity": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessActivity"
+            }
+          ],
+          "description": "How the business uses Trustpilot, such as claiming, subscriptions and verification."
+        },
+        "extras": {
+          "description": "Upstream page fields the typed fields above do not model, in the upstream\nshape: the business unit's remaining keys, the unmapped AI summary and\ntopic fields, the review filters block and any other page key. The\nreviews and similar businesses have their own routes and are not repeated.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Display name of the business on Trustpilot.",
+          "example": "OpenAI",
+          "type": "string"
+        },
+        "page_meta": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessPageMeta"
+            }
+          ],
+          "description": "Page details of the Trustpilot profile, such as canonical URL and language versions."
+        },
+        "paid_subscription": {
+          "description": "Whether the business uses paid Trustpilot features or has a Trustpilot subscription.",
+          "example": false,
+          "type": "boolean"
+        },
+        "rating": {
+          "description": "Star rating shown on the business profile, out of 5.",
+          "example": 1.5,
+          "type": "number"
+        },
+        "rating_histogram": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessRatingHistogram"
+            }
+          ],
+          "description": "Number of reviews at each star level."
+        },
+        "reply_metrics": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessReplyMetrics"
+            }
+          ],
+          "description": "Statistics on how the business replies to negative reviews."
+        },
+        "review_count": {
+          "description": "Total number of reviews the business has on Trustpilot.",
+          "example": 984,
+          "type": "integer"
+        },
+        "review_summary": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessReviewSummary"
+            }
+          ],
+          "description": "AI-generated summary of the business's reviews shown on its profile."
+        },
+        "review_topics": {
+          "description": "AI-generated summaries of what reviewers say about individual topics.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.BusinessReviewTopic"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "Business slug used in the Trustpilot profile URL, usually the website domain.",
+          "example": "openai.com",
+          "type": "string"
+        },
+        "trust_score": {
+          "description": "Trustpilot TrustScore of the business, as a decimal number.",
+          "example": 1.3,
+          "type": "number"
+        },
+        "trustpilot_url": {
+          "description": "URL of the business profile on Trustpilot.",
+          "example": "https://www.trustpilot.com/review/openai.com",
+          "type": "string"
+        },
+        "website_url": {
+          "description": "Website address of the business.",
+          "example": "https://openai.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReviewItem": {
+      "properties": {
+        "author_country": {
+          "description": "Country code of the reviewer, such as `GB`.",
+          "example": "GB",
+          "type": "string"
+        },
+        "author_name": {
+          "description": "Name of the reviewer as shown on the review.",
+          "example": "Summit",
+          "type": "string"
+        },
+        "author_review_count": {
+          "description": "Number of reviews the reviewer has written on Trustpilot.",
+          "example": 1,
+          "type": "integer"
+        },
+        "body": {
+          "description": "Full text of the review.",
+          "type": "string"
+        },
+        "company_reply": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessCompanyReply"
+            }
+          ],
+          "description": "Reply the business posted to the review. Omitted when there is none."
+        },
+        "experienced_at_text": {
+          "description": "Date of the experience the review describes, in ISO 8601 UTC.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Upstream review fields the typed fields above do not model, in the\nupstream shape: the review's source and language, the reviewer id, the\nsubmitted date and the verification timestamp.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Trustpilot id of the review.",
+          "example": "69b2e2443283f179ac73d3ce",
+          "type": "string"
+        },
+        "invited": {
+          "description": "Whether the reviewer was invited by the business to write the review.",
+          "example": false,
+          "type": "boolean"
+        },
+        "labels": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessReviewLabels"
+            }
+          ],
+          "description": "Labels Trustpilot attaches to the review, such as source and verification."
+        },
+        "published_at_text": {
+          "description": "Time the review was published, in ISO 8601 UTC.",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Star rating the reviewer gave, from 1 to 5.",
+          "example": 1,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Headline of the review.",
+          "type": "string"
+        },
+        "updated_at_text": {
+          "description": "Time the review was last updated, in ISO 8601 UTC.",
+          "type": "string"
+        },
+        "verified": {
+          "description": "Whether Trustpilot marks the review as verified.",
+          "example": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReviewLabels": {
+      "properties": {
+        "filtered": {
+          "description": "Whether the review is marked as filtered on Trustpilot.",
+          "example": false,
+          "type": "boolean"
+        },
+        "merged": {
+          "description": "Merge label shown on the review, such as `merged`.",
+          "type": "string"
+        },
+        "pending": {
+          "description": "Whether the review is still pending.",
+          "example": false,
+          "type": "boolean"
+        },
+        "review_source": {
+          "description": "How the review was collected, as Trustpilot labels it, such as `Organic` or `Invited`.",
+          "example": "Organic",
+          "type": "string"
+        },
+        "verification_level": {
+          "description": "Verification level of the review, such as `verified` or `not-verified`.",
+          "example": "not-verified",
+          "type": "string"
+        },
+        "verification_source": {
+          "description": "How the review was verified, such as `email` or `invitation`.",
+          "example": "invitation",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReviewSummary": {
+      "properties": {
+        "model_version": {
+          "description": "Version of the model that generated the summary, as Trustpilot reports it.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Publication status of the summary, as Trustpilot reports it.",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Text of the AI-generated summary of the business's reviews.",
+          "type": "string"
+        },
+        "updated_at": {
+          "description": "Time the summary was last updated, as Trustpilot reports it.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReviewTopic": {
+      "properties": {
+        "model_version": {
+          "description": "Version of the model that generated the topic summary, as Trustpilot reports it.",
+          "type": "string"
+        },
+        "order": {
+          "description": "Position in which Trustpilot lists the topic.",
+          "example": 1,
+          "type": "integer"
+        },
+        "summary": {
+          "description": "Text of the AI-generated summary of what reviewers say about the topic.",
+          "type": "string"
+        },
+        "topic": {
+          "description": "Topic the summary covers, such as `user_experience`.",
+          "example": "user_experience",
+          "type": "string"
+        },
+        "updated_at": {
+          "description": "Time the topic summary was last updated, as Trustpilot reports it.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReviewsAppliedFilters": {
+      "properties": {
+        "language": {
+          "description": "Review language code that was applied, in lowercase.",
+          "example": "en",
+          "type": "string"
+        },
+        "query": {
+          "description": "Text search that was applied to the review content.",
+          "example": "refund",
+          "type": "string"
+        },
+        "replied": {
+          "description": "Whether only reviews with a business reply were requested.",
+          "type": "boolean"
+        },
+        "stars": {
+          "description": "Star rating, from 1 to 5, that reviews were filtered to.",
+          "example": 1,
+          "type": "integer"
+        },
+        "verified": {
+          "description": "Whether only verified reviews were requested.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReviewsPagination": {
+      "properties": {
+        "has_next_page": {
+          "description": "Whether another page can be requested after this one. Always false on page\n10, the last page Trustpilot serves for a filter combination.",
+          "example": true,
+          "type": "boolean"
+        },
+        "next_page": {
+          "description": "Number of the next page. Omitted when no further page can be requested.",
+          "example": 2,
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "description": "Number of reviews per page.",
+          "example": 20,
+          "type": "integer"
+        },
+        "total_pages": {
+          "description": "Total number of pages Trustpilot reports. Only pages 1 to 10 can be\nrequested.",
+          "example": 50,
+          "type": "integer"
+        },
+        "total_reviews": {
+          "description": "Total number of reviews Trustpilot reports for this request. It can be far\nmore than the 200 that 10 pages return.",
+          "example": 984,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessReviewsResponse": {
+      "properties": {
+        "applied_filters": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessReviewsAppliedFilters"
+            }
+          ],
+          "description": "Filters that were applied to the reviews. Omitted when no filter was used."
+        },
+        "business": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.businessHeader"
+            }
+          ],
+          "description": "Summary of the business the reviews belong to."
+        },
+        "extras": {
+          "description": "Upstream page fields the typed fields above do not model, in the upstream\nshape: the full business unit and review filters blocks and any other\npage key. The sidebar, SEO data and AI summaries are on the business route.",
+          "type": "object"
+        },
+        "items": {
+          "description": "Reviews on this page, as listed on the business's Trustpilot page.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.BusinessReviewItem"
+          },
+          "type": "array"
+        },
+        "pagination": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessReviewsPagination"
+            }
+          ],
+          "description": "Paging details for the reviews."
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.BusinessVerification": {
+      "properties": {
+        "verified_by_google": {
+          "description": "Whether the business is verified through Google.",
+          "example": false,
+          "type": "boolean"
+        },
+        "verified_payment_method": {
+          "description": "Whether the business has a verified payment method.",
+          "example": false,
+          "type": "boolean"
+        },
+        "verified_user_identity": {
+          "description": "Whether the identity of the user managing the profile is verified.",
+          "example": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoriesResponse": {
+      "properties": {
+        "groups": {
+          "description": "Top-level category groups, each with the categories it contains.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryGroup"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoryBusiness": {
+      "properties": {
+        "business_unit_id": {
+          "description": "Trustpilot id of the business.",
+          "example": "5e18c99abe863e0001b6ff0c",
+          "type": "string"
+        },
+        "categories": {
+          "description": "Categories the business is tagged with.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryBusinessTag"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "description": "Display name of the business on Trustpilot.",
+          "example": "Houzeo",
+          "type": "string"
+        },
+        "email": {
+          "description": "Contact email address of the business.",
+          "example": "support@houzeo.com",
+          "type": "string"
+        },
+        "identifying_name": {
+          "description": "Business slug used in the Trustpilot profile URL, usually the website domain. Use it with the business endpoint.",
+          "example": "www.houzeo.com",
+          "type": "string"
+        },
+        "location": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.CategoryBusinessLocation"
+            }
+          ],
+          "description": "Location of the business. Omitted when Trustpilot lists none."
+        },
+        "logo_url": {
+          "description": "URL of the business's logo.",
+          "example": "https://s3-eu-west-1.amazonaws.com/tpd/screenshotlogo-domain/example/198x149.png",
+          "type": "string"
+        },
+        "phone": {
+          "description": "Contact phone number of the business.",
+          "example": "(844) 448-0110",
+          "type": "string"
+        },
+        "recommended": {
+          "description": "Whether Trustpilot recommends the business in its categories.",
+          "example": true,
+          "type": "boolean"
+        },
+        "review_count": {
+          "description": "Total number of reviews the business has on Trustpilot.",
+          "example": 3473,
+          "type": "integer"
+        },
+        "stars": {
+          "description": "Star rating of the business, out of 5.",
+          "example": 5,
+          "type": "number"
+        },
+        "trust_score": {
+          "description": "Trustpilot TrustScore of the business, as a decimal number.",
+          "example": 4.8,
+          "type": "number"
+        },
+        "trustpilot_url": {
+          "description": "URL of the business profile on Trustpilot.",
+          "example": "https://www.trustpilot.com/review/www.houzeo.com",
+          "type": "string"
+        },
+        "website_url": {
+          "description": "Website address of the business.",
+          "example": "https://www.houzeo.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoryBusinessLocation": {
+      "properties": {
+        "address": {
+          "description": "Street address of the business.",
+          "type": "string"
+        },
+        "city": {
+          "description": "City of the business.",
+          "type": "string"
+        },
+        "country": {
+          "description": "Country of the business.",
+          "type": "string"
+        },
+        "zip_code": {
+          "description": "Postal code of the business.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoryBusinessTag": {
+      "properties": {
+        "category_id": {
+          "description": "Trustpilot category id, such as `software_company`.",
+          "example": "software_company",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Display name of the category.",
+          "example": "Software Company",
+          "type": "string"
+        },
+        "is_predicted": {
+          "description": "Whether Trustpilot predicted this category for the business.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_primary": {
+          "description": "Whether this is the business's primary category.",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoryGroup": {
+      "properties": {
+        "items": {
+          "description": "Categories that belong to this group.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryLink"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Display name of the category group.",
+          "example": "Electronics & Technology",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug of the category group, such as `electronics_technology`.",
+          "example": "electronics_technology",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the category group page on Trustpilot.",
+          "example": "https://www.trustpilot.com/categories/electronics_technology",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoryLink": {
+      "properties": {
+        "name": {
+          "description": "Display name of the category.",
+          "example": "Software Company",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Category slug. Use it with the category endpoint.",
+          "example": "software_company",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the category page on Trustpilot.",
+          "example": "https://www.trustpilot.com/categories/software_company",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoryPagination": {
+      "properties": {
+        "has_next_page": {
+          "description": "Whether another page of businesses follows this one.",
+          "example": true,
+          "type": "boolean"
+        },
+        "next_page": {
+          "description": "Number of the next page. Omitted on the last page.",
+          "example": 3,
+          "type": "integer"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 2,
+          "type": "integer"
+        },
+        "per_page": {
+          "description": "Number of businesses per page.",
+          "example": 20,
+          "type": "integer"
+        },
+        "total_hits": {
+          "description": "Total number of businesses in the category.",
+          "example": 7963,
+          "type": "integer"
+        },
+        "total_pages": {
+          "description": "Total number of pages in the category.",
+          "example": 399,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategoryResponse": {
+      "properties": {
+        "breadcrumbs": {
+          "description": "Parent categories leading to this category.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryLink"
+          },
+          "type": "array"
+        },
+        "country": {
+          "description": "Country the listing is filtered to, as Trustpilot reports it.",
+          "example": "US",
+          "type": "string"
+        },
+        "items": {
+          "description": "Businesses listed on this page of the category.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryBusiness"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Display name of the category.",
+          "example": "Software Company",
+          "type": "string"
+        },
+        "newest_companies": {
+          "description": "Businesses recently added to the category.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryBusiness"
+          },
+          "type": "array"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 2,
+          "type": "integer"
+        },
+        "pagination": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.CategoryPagination"
+            }
+          ],
+          "description": "Paging details for the category listing."
+        },
+        "recently_reviewed_companies": {
+          "description": "Businesses in the category that were reviewed recently.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryBusiness"
+          },
+          "type": "array"
+        },
+        "related_categories": {
+          "description": "Categories related to this one.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategoryLink"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "Category slug, such as `software_company`.",
+          "example": "software_company",
+          "type": "string"
+        },
+        "sort": {
+          "description": "Sort order of the listing, as Trustpilot reports it, such as `recommended`.",
+          "example": "recommended",
+          "type": "string"
+        },
+        "trustpilot_url": {
+          "description": "URL of the category page on Trustpilot.",
+          "example": "https://www.trustpilot.com/categories/software_company",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategorySearchResponse": {
+      "properties": {
+        "categories": {
+          "description": "Categories matching the query.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.CategorySearchResult"
+          },
+          "type": "array"
+        },
+        "country": {
+          "description": "Two-letter country code the search was run for.",
+          "example": "US",
+          "type": "string"
+        },
+        "locale": {
+          "description": "Locale the search was run for, such as `en-US`.",
+          "example": "en-US",
+          "type": "string"
+        },
+        "query": {
+          "description": "Query that was run.",
+          "example": "openai",
+          "type": "string"
+        },
+        "size": {
+          "description": "Maximum number of categories requested.",
+          "example": 3,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.CategorySearchResult": {
+      "properties": {
+        "category_id": {
+          "description": "Trustpilot category id, such as `software_company`.",
+          "example": "software_company",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Display name of the category.",
+          "example": "Software Company",
+          "type": "string"
+        },
+        "top_level_category_id": {
+          "description": "Id of the top-level category group the category belongs to.",
+          "example": "electronics_technology",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.LatestReviewFilters": {
+      "properties": {
+        "language": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "stars": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.LatestReviewItem": {
+      "properties": {
+        "author_country": {
+          "type": "string"
+        },
+        "author_location": {
+          "type": "string"
+        },
+        "author_name": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "company_reply": {
+          "$ref": "#/definitions/trustpilot.LatestReviewReply"
+        },
+        "experienced_at_text": {
+          "type": "string"
+        },
+        "extras": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_snippet": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        },
+        "published_at_text": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "review_source": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "verification_level": {
+          "type": "string"
+        },
+        "verification_source": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "verified_at_text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.LatestReviewReply": {
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "published_at_text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.LatestReviewsResponse": {
+      "properties": {
+        "applied_filters": {
+          "$ref": "#/definitions/trustpilot.LatestReviewFilters"
+        },
+        "business": {
+          "$ref": "#/definitions/trustpilot.WidgetBusiness"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/trustpilot.LatestReviewItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.RelatedBusiness": {
+      "properties": {
+        "business_unit_id": {
+          "description": "Trustpilot id of the related business.",
+          "example": "63e1530f2ba9106ee583e099",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Display name of the related business.",
+          "example": "Chatgpt",
+          "type": "string"
+        },
+        "identifying_name": {
+          "description": "Slug of the related business, usually its website domain. Use it with the business endpoint.",
+          "example": "chatgpt.com",
+          "type": "string"
+        },
+        "logo_url": {
+          "description": "URL of the related business's logo.",
+          "example": "https://s3-eu-west-1.amazonaws.com/tpd/screenshots/example/198x149.png",
+          "type": "string"
+        },
+        "review_count": {
+          "description": "Total number of reviews the related business has.",
+          "example": 2720,
+          "type": "integer"
+        },
+        "source": {
+          "description": "Section of the profile page the business came from: `suggested_companies` or `also_viewed`.",
+          "example": "suggested_companies",
+          "type": "string"
+        },
+        "stars": {
+          "description": "Star rating of the related business, out of 5.",
+          "example": 1.5,
+          "type": "number"
+        },
+        "trust_score": {
+          "description": "Trustpilot TrustScore of the related business, as a decimal number.",
+          "example": 1.6,
+          "type": "number"
+        },
+        "trustpilot_url": {
+          "description": "URL of the related business's profile on Trustpilot.",
+          "example": "https://www.trustpilot.com/review/chatgpt.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.ReviewBusinessRef": {
+      "properties": {
+        "display_name": {
+          "description": "Display name of the business on Trustpilot.",
+          "example": "Happen Bank",
+          "type": "string"
+        },
+        "id": {
+          "description": "Trustpilot id of the business.",
+          "example": "5060f52a00006400051bf99f",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Business slug used in the Trustpilot profile URL, usually the website domain.",
+          "example": "happen.com",
+          "type": "string"
+        },
+        "trustpilot_url": {
+          "description": "URL of the business profile on Trustpilot.",
+          "example": "https://www.trustpilot.com/review/happen.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.ReviewResponse": {
+      "properties": {
+        "business": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.ReviewBusinessRef"
+            }
+          ],
+          "description": "Business the review was written for."
+        },
+        "extras": {
+          "description": "Upstream page fields the typed fields above do not model, in the upstream\nshape.",
+          "type": "object"
+        },
+        "review": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.BusinessReviewItem"
+            }
+          ],
+          "description": "The review itself, in the same shape the reviews list uses."
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SearchAddress": {
+      "properties": {
+        "approximate_area": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.SearchAreaBounds"
+            }
+          ],
+          "description": "Bounding box of the approximate area the address falls in."
+        },
+        "city": {
+          "description": "City of the business.",
+          "example": "San Francisco",
+          "type": "string"
+        },
+        "coordinates": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.SearchCoordinates"
+            }
+          ],
+          "description": "Latitude and longitude of the business."
+        },
+        "country": {
+          "description": "Country name of the business.",
+          "example": "United States",
+          "type": "string"
+        },
+        "country_code": {
+          "description": "Country code of the business, such as `US`.",
+          "example": "US",
+          "type": "string"
+        },
+        "postcode": {
+          "description": "Postal code of the business.",
+          "example": "94105",
+          "type": "string"
+        },
+        "street": {
+          "description": "Street address of the business.",
+          "example": "1 Market St",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SearchAreaBounds": {
+      "properties": {
+        "north_west": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.SearchCoordinates"
+            }
+          ],
+          "description": "North-west corner of the area."
+        },
+        "south_east": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.SearchCoordinates"
+            }
+          ],
+          "description": "South-east corner of the area."
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SearchCategory": {
+      "properties": {
+        "id": {
+          "description": "Trustpilot category id, such as `software_company`.",
+          "example": "software_company",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name of the category.",
+          "example": "Software Company",
+          "type": "string"
+        },
+        "primary": {
+          "description": "Whether this is the business's primary category.",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SearchCoordinates": {
+      "properties": {
+        "lat": {
+          "description": "Latitude in decimal degrees.",
+          "example": 39.7837304,
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude in decimal degrees.",
+          "example": -100.445882,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SearchResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter country code the search was run for.",
+          "example": "US",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Upstream response keys outside the business rows that the typed fields\nabove do not model, in the upstream shape.",
+          "type": "object"
+        },
+        "items": {
+          "description": "Businesses matching the query on this page.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.SearchResult"
+          },
+          "type": "array"
+        },
+        "page": {
+          "description": "Page number returned.",
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "description": "Number of results per page.",
+          "example": 5,
+          "type": "integer"
+        },
+        "query": {
+          "description": "Query that was run.",
+          "example": "openai",
+          "type": "string"
+        },
+        "search_mode": {
+          "description": "How Trustpilot matched the query, such as `keyword`.",
+          "example": "keyword",
+          "type": "string"
+        },
+        "total_hits": {
+          "description": "Total number of businesses matching the query.",
+          "example": 147,
+          "type": "integer"
+        },
+        "total_pages": {
+          "description": "Total number of result pages.",
+          "example": 30,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SearchResult": {
+      "properties": {
+        "address": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.SearchAddress"
+            }
+          ],
+          "description": "Address of the business. Omitted when Trustpilot lists none."
+        },
+        "business_unit_id": {
+          "description": "Trustpilot id of the business.",
+          "example": "630f21bc9f08b0302a52590d",
+          "type": "string"
+        },
+        "categories": {
+          "description": "Categories the business is listed under.",
+          "items": {
+            "$ref": "#/definitions/trustpilot.SearchCategory"
+          },
+          "type": "array"
+        },
+        "country_code": {
+          "description": "Country code of the business, such as `FR`.",
+          "example": "FR",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Display name of the business on Trustpilot.",
+          "example": "OpenAI",
+          "type": "string"
+        },
+        "email": {
+          "description": "Contact email address of the business.",
+          "example": "hello@example.com",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Upstream fields of this business record that the typed fields above do not\nmodel, in the upstream shape.",
+          "type": "object"
+        },
+        "identifying_name": {
+          "description": "Business slug used in the Trustpilot profile URL, usually the website domain. Use it with the business endpoint.",
+          "example": "openai.com",
+          "type": "string"
+        },
+        "logo_url": {
+          "description": "URL of the business's logo.",
+          "example": "https://s3-eu-west-1.amazonaws.com/tpd/logos/example/0x0.png",
+          "type": "string"
+        },
+        "phone": {
+          "description": "Contact phone number of the business.",
+          "example": "+1-555-555-5555",
+          "type": "string"
+        },
+        "predicted_top_category": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/trustpilot.SearchCategory"
+            }
+          ],
+          "description": "Category Trustpilot predicts as the business's top category."
+        },
+        "review_count": {
+          "description": "Total number of reviews the business has on Trustpilot.",
+          "example": 984,
+          "type": "integer"
+        },
+        "stars": {
+          "description": "Star rating of the business, out of 5.",
+          "example": 1.5,
+          "type": "number"
+        },
+        "trust_score": {
+          "description": "Trustpilot TrustScore of the business, as a decimal number.",
+          "example": 1.3,
+          "type": "number"
+        },
+        "trustpilot_url": {
+          "description": "URL of the business profile on Trustpilot.",
+          "example": "https://www.trustpilot.com/review/openai.com",
+          "type": "string"
+        },
+        "verified": {
+          "description": "Whether Trustpilot marks the business as verified.",
+          "example": false,
+          "type": "boolean"
+        },
+        "website_url": {
+          "description": "Website address of the business.",
+          "example": "https://openai.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SummaryLocation": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SummaryResponse": {
+      "properties": {
+        "business_unit_id": {
+          "type": "string"
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "extras": {
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/trustpilot.SummaryLocation"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "rating_histogram": {
+          "$ref": "#/definitions/trustpilot.BusinessRatingHistogram"
+        },
+        "rating_label": {
+          "type": "string"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "topics": {
+          "items": {
+            "$ref": "#/definitions/trustpilot.SummaryTopic"
+          },
+          "type": "array"
+        },
+        "trust_score": {
+          "type": "number"
+        },
+        "trustpilot_url": {
+          "type": "string"
+        },
+        "website_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.SummaryTopic": {
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.WidgetBusiness": {
+      "properties": {
+        "business_unit_id": {
+          "type": "string"
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "rating_histogram": {
+          "$ref": "#/definitions/trustpilot.BusinessRatingHistogram"
+        },
+        "rating_label": {
+          "type": "string"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "trust_score": {
+          "type": "number"
+        },
+        "trustpilot_url": {
+          "type": "string"
+        },
+        "website_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.businessHeader": {
+      "properties": {
+        "claimed": {
+          "description": "Whether the business has claimed its Trustpilot profile.",
+          "example": false,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Display name of the business on Trustpilot.",
+          "example": "OpenAI",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Star rating shown on the business profile, out of 5.",
+          "example": 1.5,
+          "type": "number"
+        },
+        "review_count": {
+          "description": "Total number of reviews the business has on Trustpilot.",
+          "example": 984,
+          "type": "integer"
+        },
+        "slug": {
+          "description": "Business slug used in the Trustpilot profile URL, usually the website domain.",
+          "example": "openai.com",
+          "type": "string"
+        },
+        "trust_score": {
+          "description": "Trustpilot TrustScore of the business, as a decimal number.",
+          "example": 1.3,
+          "type": "number"
+        },
+        "trustpilot_url": {
+          "description": "URL of the business profile on Trustpilot.",
+          "example": "https://www.trustpilot.com/review/openai.com",
+          "type": "string"
+        },
+        "website_url": {
+          "description": "Website address of the business.",
+          "example": "https://openai.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.businessLatestReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.LatestReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.businessProfileResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.BusinessResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.businessRelatedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.BusinessRelatedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.businessReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.BusinessReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.businessSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.businessSummaryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.SummaryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.categoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.CategoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.categorySearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.CategorySearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "trustpilot.reviewResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/trustpilot.ReviewResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/trustpilot/business-units/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Trustpilot for businesses matching a query, for a country (default `US`), with `page` and `page_size` (default 20, max 100). Each result has the display name, identifying name, TrustScore, star rating, review count, categories, website, email, phone, address and Trustpilot URL; `total_hits` gives the full match count.",
+        "operationId": "trustpilot-business-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "openai"
+          },
+          {
+            "description": "Two-letter country code; defaults to US",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "1-based page number; defaults to 1",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page; defaults to 20, maximum 100",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 5
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.businessSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid query parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No results found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Trustpilot business units",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/business/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Trustpilot business profile by `slug`, such as `openai.com`. The profile has the name, `trust_score`, `review_count`, rating histogram, review summary and topics, categories, claimed status, website URL, reply metrics, company activity and verification flags, and an about section with description and contact details.",
+        "operationId": "trustpilot-business",
+        "parameters": [
+          {
+            "description": "Trustpilot business slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "openai.com"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.businessProfileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid path parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Business not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Trustpilot business profile",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/business/{slug}/latest-reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns up to 100 of a business's newest reviews in about a second, with optional star and language filters. Only businesses whose Trustpilot plan includes a review widget publish them; others answer 404 and can be read with the business reviews route. There is no pagination.",
+        "operationId": "trustpilot-business-latest-reviews",
+        "parameters": [
+          {
+            "description": "Trustpilot business slug (the business domain)",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "wise.com"
+          },
+          {
+            "description": "Comma-separated star ratings from 1 to 5",
+            "in": "query",
+            "name": "stars",
+            "type": "string",
+            "x-example": "1,2"
+          },
+          {
+            "description": "Comma-separated two-letter lowercase ISO 639-1 review languages",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en,de"
+          },
+          {
+            "default": 20,
+            "description": "Number of newest reviews, 1 to 100",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.businessLatestReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Business not found, or Trustpilot publishes no review widget data for it",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the newest Trustpilot reviews of a business",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/business/{slug}/related": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the businesses Trustpilot shows as related to a given business slug such as `openai.com`. Each related business has its display name, identifying name, logo, star rating, TrustScore, review count and Trustpilot URL; the response also includes a summary of the business you asked about.",
+        "operationId": "trustpilot-business-related",
+        "parameters": [
+          {
+            "description": "Trustpilot business slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "openai.com"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.businessRelatedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid path parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Business not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Trustpilot related businesses",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/business/{slug}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of Trustpilot reviews for a business slug such as `openai.com`, with filters for star rating, verified reviews, reviews with a company reply, language and text search. Each review has its rating, title, body, author name, country and review count, dates, and any company reply; the response also carries the business summary and pagination totals. Trustpilot serves only 10 pages (up to 200 reviews) per filter combination, so `page` stops at 10 and a higher value is rejected with 400. Each filter combination, such as each `stars` value, has its own 10 pages. `total_reviews` and `total_pages` report Trustpilot's full totals, which can be larger than what those pages return.",
+        "operationId": "trustpilot-business-reviews",
+        "parameters": [
+          {
+            "description": "Trustpilot business slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "openai.com"
+          },
+          {
+            "description": "1-based page number; defaults to 1, maximum 10",
+            "in": "query",
+            "maximum": 10,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Filter by star rating from 1 to 5",
+            "in": "query",
+            "maximum": 5,
+            "minimum": 1,
+            "name": "stars",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Filter to verified reviews",
+            "in": "query",
+            "name": "verified",
+            "type": "boolean"
+          },
+          {
+            "description": "Filter to reviews with business replies",
+            "in": "query",
+            "name": "replied",
+            "type": "boolean"
+          },
+          {
+            "description": "Review language code used by Trustpilot",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Text search within reviews",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "refund"
+          },
+          {
+            "description": "Date range start in YYYY-MM-DD; currently rejected by upstream",
+            "in": "query",
+            "name": "date_from",
+            "type": "string",
+            "x-example": "2026-03-01"
+          },
+          {
+            "description": "Date range end in YYYY-MM-DD; currently rejected by upstream",
+            "in": "query",
+            "name": "date_to",
+            "type": "string",
+            "x-example": "2026-03-30"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.businessReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid path/query parameters, including page above 10",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Business not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Trustpilot business reviews",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/business/{slug}/summary": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a business's TrustScore, star rating, review count, star histogram, review topics and listed locations in about a second. Read from the sources Trustpilot publishes for embedding, so it has fewer fields than the business profile route, and answers 404 for the few businesses that publish no widget data.",
+        "operationId": "trustpilot-business-summary",
+        "parameters": [
+          {
+            "description": "Trustpilot business slug (the business domain)",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "wise.com"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.businessSummaryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid path parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Business not found, or Trustpilot publishes no widget data for it",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a fast Trustpilot business summary",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the Trustpilot category index grouped by top-level category. Each group has its name, slug and URL, and an `items` list of subcategories with their own name, slug and URL. It takes no parameters.",
+        "operationId": "trustpilot-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.categoriesResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Categories not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Trustpilot categories",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/categories/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Trustpilot categories for the required `q`. `size` sets the maximum number of categories (default 20, from 1 to 100), `country` is a two-letter code (default US) and `locale` uses `ll-CC` format (default `en-US`). Each category has its `category_id`, `display_name` and `top_level_category_id`.",
+        "operationId": "trustpilot-category-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "openai"
+          },
+          {
+            "description": "Two-letter country code; defaults to US",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Locale in ll-CC format; defaults to en-US",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Maximum number of categories; defaults to 20",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "size",
+            "type": "integer",
+            "x-example": 3
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.categorySearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid query parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No results found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Trustpilot categories",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/category/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Trustpilot category by `slug` (for example `software_company`), with the companies listed on one page; `page` is 1-based and defaults to 1. Each company has its display name, `identifying_name`, `trust_score`, `stars`, `review_count`, location, contact details, categories and Trustpilot URL. Also returns breadcrumbs, newest companies and `pagination.has_next_page`.",
+        "operationId": "trustpilot-category",
+        "parameters": [
+          {
+            "description": "Trustpilot category slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "software_company"
+          },
+          {
+            "description": "1-based page number; defaults to 1",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.categoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid path/query parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Category not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Trustpilot category detail",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    },
+    "/trustpilot/reviews/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one public Trustpilot review by its 24-character review id, as seen in a Trustpilot review URL. The response carries the business reference and the same review shape the business-reviews endpoint returns: rating, title, body, author name, country and review count, dates, labels and verification, likes, moderation and report flags, and any company reply.",
+        "operationId": "trustpilot-review",
+        "parameters": [
+          {
+            "description": "Trustpilot review id, 24 hexadecimal characters",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "6b17626857362075e74a7be2"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/trustpilot.reviewResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid review id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Review not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Trustpilot upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Trustpilot review by id",
+        "tags": [
+          "trustpilot"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "trustpilot"
+    }
+  ]
+}
